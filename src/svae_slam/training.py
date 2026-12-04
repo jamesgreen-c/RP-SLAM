@@ -110,6 +110,7 @@ class Trainer:
                 r2 = linear_r2(x, y)
                 self.r2_history.append(r2)
 
+        return float(pbar.format_dict["elapsed"])
 
     def init(self, key: PRNGKey, data: tuple[Array, ...] | Array, actions: Array | None = None):
         """Initialise model parameters and optimiser states from observations."""
@@ -133,7 +134,8 @@ class Trainer:
 
         new_params = {}
         new_opt_states = {}
-        for name in ("prior", "rec", "gen"):
+
+        for name in self.params.keys():
             updates, new_opt_states[name] = self.opts[name].update(grads[name], opt_states[name], params[name])
             new_params[name] = optax.apply_updates(params[name], updates)
         return new_params, new_opt_states, loss
@@ -142,10 +144,22 @@ class Trainer:
     def apply(self, data: tuple[Array, ...] | Array, actions: Array | None = None):
         """Return the model's smoothing posterior for observation sequences.
 
-        RAMPSSM returns GaussianDistParam node marginals (mean, cov).
-        RPSSM returns LGChainDistParam (means, covs, cross_covs).
-        Both retain the leading batch and time axes.
+        RAMP-SVAE returns GaussianDistParam node marginals (mean, cov).
+        SVAE returns LGChainDistParam (means, covs, cross_covs).
+        EKF returns LGChainDistParam (means, covs, cross_covs).
         """
+
+        # for the EKF
+        if "dyn" in self.params:
+            return self.model.apply(
+                self.params["prior"], 
+                self.params["dyn"],
+                self.params["rec"], 
+                data,
+                actions
+            )
+
+        # otherwise
         return self.model.apply(
             self.params["prior"], 
             self.params["rec"], 

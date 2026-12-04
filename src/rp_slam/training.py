@@ -109,6 +109,7 @@ class Trainer:
                 r2 = linear_r2(x, y)
                 self.r2_history.append(r2)
 
+        return float(pbar.format_dict["elapsed"])
 
     def init(self, key: PRNGKey, data: tuple[Array, ...] | Array, actions: Array | None = None):
         """Initialise model parameters and optimiser states from observations."""
