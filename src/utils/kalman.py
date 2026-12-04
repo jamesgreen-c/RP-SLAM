@@ -26,9 +26,12 @@ def _lgssm_params(prior, factors, actions = None):
     dtype = factors.params['mean'].dtype
 
     bias = prior.params["b"]
+    # if prior.action_conditioned:
+    #     transition_bias = bias + actions @ prior.params["B"].T
+    #     bias = jnp.concatenate([bias[None], transition_bias], axis=0)
+
     if prior.action_conditioned:
-        transition_bias = bias + actions @ prior.params["B"].T
-        bias = jnp.concatenate([bias[None], transition_bias], axis=0)
+        bias = bias + actions @ prior.params["B"].T
 
     return make_lgssm_params(
         prior.params['m1'],

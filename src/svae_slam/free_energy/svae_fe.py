@@ -80,8 +80,8 @@ class FreeEnergy:
         num_samples must be a positive, static integer under JIT.
         """
         assert num_samples >= 1, "num_samples must be >= 1"
-        # observations = self.model._data(observations)
-        # actions = self.model._actions(actions, observations)
+        observations = self.model._data(observations)
+        actions = self.model._actions(actions, observations)
 
         prior_chains, factors_nat, posterior = self.get_posterior(
             params["prior"], params["rec"], observations, actions

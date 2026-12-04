@@ -88,7 +88,9 @@ class FreeEnergy:
             raise ValueError('num_samples must be a positive, static integer.')
         
         # calculate posterior
-        # observations = self.model._data(observations)
+        observations = self.model._data(observations)
+        actions = self.model._actions(actions, observations)
+
         prior, messages, posterior = self.get_posterior(
             params['prior'], params['rec'], observations, actions
         )
