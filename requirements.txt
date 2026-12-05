@@ -134,7 +134,7 @@ rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rich==15.0.0
--e git+ssh://git@github.com/jamesgreen-c/RP-SLAM.git@06ec12cf7c8c94dc56bccd25a4a2ed5b39b35ba6#egg=RP_SLAM
+-e git+ssh://git@github.com/jamesgreen-c/RP-SLAM.git@82c9ed9cdce26932395163aa5a851f39146abb70#egg=RP_SLAM
 rpds-py==2026.9.1
 scikit-learn==1.9.0
 scipy==1.18.1

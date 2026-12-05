@@ -9,6 +9,9 @@ results/
 deprecated/
 textures/
 data/
+checkpoints/
+control/ 
+mc/ 
 
 # C extensions
 *.so
