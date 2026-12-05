@@ -120,10 +120,20 @@ def generate_linear_data(
 
     params.update(emission_params)
     
+    # return Dataset(
+    #     train_data=tuple([o[:N] for o in obs_samples]),
+    #     train_states=latent_sample[:N],
+    #     val_data=tuple([v[N:] for v in obs_samples]),
+    #     val_states=latent_sample[N:],
+    #     params=params
+    # )
+
     return Dataset(
         train_data=tuple([o[:N] for o in obs_samples]),
         train_states=latent_sample[:N],
+        train_controls=None,
         val_data=tuple([v[N:] for v in obs_samples]),
         val_states=latent_sample[N:],
+        val_controls=None,
         params=params
     )

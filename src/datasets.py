@@ -201,6 +201,7 @@ def load_dataset(name: str, seed: int, datadir: str = ROOT_DIR) -> Dataset:
         # saved control t+1 describes the transition from state t to t+1.
         controls = np.load(os.path.join(data_dir, "controls.npy"))[:, 1:]
         observations = np.load(os.path.join(data_dir, "corrupted_greyscale_images.npy")).astype(np.float32) / 255.0
+        # observations = np.load(os.path.join(data_dir, "informative_cifar.npy")).astype(np.float32) / 255.0
         observations = observations[:, :, 18:42, :]
 
         return Dataset(
@@ -223,6 +224,28 @@ def load_dataset(name: str, seed: int, datadir: str = ROOT_DIR) -> Dataset:
         # saved control t+1 describes the transition from state t to t+1.
         controls = np.load(os.path.join(data_dir, "controls.npy"))[:, 1:]
         observations = np.load(os.path.join(data_dir, "uninformative_greyscale_images.npy")).astype(np.float32) / 255.0
+        observations = observations[:, :, 18:42, :]
+
+        return Dataset(
+            train_data=(observations[:200], ),
+            train_states=latents[:200],
+            train_controls=controls[:200],
+            val_data=(observations[200:], ),
+            val_states=latents[200:],
+            val_controls=controls[200:],
+            params=None
+        )
+
+    elif name == 'corrupted-uninformative':
+    
+        BASE_DIR = next(p for p in Path(__file__).resolve().parents if (p / "experiments" / "slam" / "data").is_dir())
+        data_dir = BASE_DIR / "experiments" / "slam" / "data" / "files"
+
+        latents = np.load(os.path.join(data_dir, "latents.npy"))
+
+        # saved control t+1 describes the transition from state t to t+1.
+        controls = np.load(os.path.join(data_dir, "controls.npy"))[:, 1:]
+        observations = np.load(os.path.join(data_dir, "uninformative_cifar.npy")).astype(np.float32) / 255.0
         observations = observations[:, :, 18:42, :]
 
         return Dataset(
