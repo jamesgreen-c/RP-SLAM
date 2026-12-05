@@ -599,3 +599,4 @@ class LGChainDistParam(DistParam):
         B = means.shape[0]
         keys = jax.random.split(key, B)
         return vmap(sample_trajectory)(keys, means, covs, cross_covs)
+
