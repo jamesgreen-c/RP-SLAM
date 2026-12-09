@@ -13,7 +13,7 @@ parser.add_argument("--i", type=int, default=-1)
 parser.add_argument("--K", type=int, default=3)
 parser.add_argument("--seed", type=int, default=1234)
 parser.add_argument("--data-seed", type=int, default=0)
-parser.add_argument("--iterations", type=int, default=2500)
+# parser.add_argument("--iterations", type=int, default=2500)
 parser.add_argument("--batch-size", type=int, default=32)
 parser.add_argument("--prior-lr", type=float, default=5e-5)
 parser.add_argument("--rec-lr", type=float, default=5e-5)
@@ -34,9 +34,13 @@ DATASETS = ("sensor", "greyscale", "corrupted", "uninformative")
 KERNELS = ("rpssm", "ramp", "ramp-lstm", "ramp-lstm-residual", "svae", "ekf")
 
 
-def results_exist(D, dataset, kernel, seed):
+def iterations_for_dim(D):
+    return 12500 if D <= 8 else 25000
+
+
+def results_exist(D, dataset, kernel, iterations, seed):
     experiment_name = (
-        f"{kernel},D={D},iter={args.iterations},B={args.batch_size},"
+        f"{kernel},D={D},iter={iterations},B={args.batch_size},"
         f"lr={args.prior_lr}-{args.rec_lr}-{args.dec_lr},"
         f"seed={seed},data-seed={args.data_seed}"
     )
@@ -64,8 +68,9 @@ indices = range(len(combination)) if args.i == -1 else [args.i]
 
 for j in indices:
     D, dataset, kernel, seed = combination[j]
+    iterations = iterations_for_dim(D)
 
-    if results_exist(D, dataset, kernel, seed):
+    if results_exist(D, dataset, kernel, iterations, seed):
         print(ctext(f"Skipping (already run): dataset={dataset}, kernel={kernel}, D={D}, seed={seed}", "yellow"))
 
     command = [
@@ -75,7 +80,7 @@ for j in indices:
         "--kernel", kernel,
         "--seed", str(seed),
         "--data-seed", str(args.data_seed),
-        "--iterations", str(args.iterations),
+        "--iterations", str(iterations),
         "--batch-size", str(args.batch_size),
         "--prior-lr", str(args.prior_lr),
         "--rec-lr", str(args.rec_lr),
@@ -86,7 +91,7 @@ for j in indices:
     if args.debug:
         command.append("--debug")
 
-    if not results_exist(D, dataset, kernel, seed):
+    if not results_exist(D, dataset, kernel, iterations, seed):
         run_command(command)
 
     if args.evaluate:
